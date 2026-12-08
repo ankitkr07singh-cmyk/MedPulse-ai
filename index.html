@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedPulse AI — Healthcare Supply Chain Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- Top Navigation -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-lg bg-teal-500 flex items-center justify-center font-bold text-slate-950 text-lg">M+</div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight">MedPulse AI</h1>
+          <p class="text-xs text-slate-400">Predictive Medicine Supply & Redistribution Control Tower</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3">
+        <button onclick="simulateSurge()" class="px-3 py-1.5 text-xs font-medium rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition">
+          Simulate Outbreak Surge (Fac C)
+        </button>
+        <button onclick="resetSim()" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
+          Reset Simulation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-grid">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- AI Decision Intelligence & Smart Redistribution Proposals -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-teal-50 to-white">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 mb-1">
+            AI Decision Engine
+          </span>
+          <h2 class="text-lg font-bold text-slate-900">Smart Resource Redistribution & Explainable Reasoning</h2>
+        </div>
+        <span id="last-updated" class="text-xs text-slate-500"></span>
+      </div>
+      <div id="proposals-container" class="p-6 space-y-4">
+        <!-- Proposals injected here -->
+      </div>
+    </section>
+
+    <!-- Multi-Facility Inventory Matrix & Consumption Trend Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Inventory Matrix -->
+      <section class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Live Cross-Facility Inventory & Stockout Horizon</h2>
+          <p class="text-xs text-slate-500">Real-time visibility across regional hospital pharmacies with FEFO expiry tracking</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4">Medicine</th>
+                <th class="py-3 px-4">Facility</th>
+                <th class="py-3 px-4">Stock</th>
+                <th class="py-3 px-4">Burn / Day</th>
+                <th class="py-3 px-4">Runout</th>
+                <th class="py-3 px-4">Nearest Expiry</th>
+                <th class="py-3 px-4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Rows injected here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Consumption Velocity Chart -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">14-Day Consumption Velocity</h2>
+          <p class="text-xs text-slate-500 mb-4">Medicine X (Ceftriaxone 1g) daily usage across facilities</p>
+          <canvas id="consumptionChart" height="220"></canvas>
+        </div>
+        <div class="mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          <strong>AI Pattern Detection:</strong> Facility A shows an 18% upward demand drift while Facility B holds 65 units expiring within 22 days.
+        </div>
+      </section>
+    </div>
+
+    <!-- Expiry Wastage Alerts & Intelligent Procurement Plan -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Expiry Intelligence -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 bg-amber-50/50">
+          <h2 class="text-lg font-bold text-slate-900">Medicine Expiry Intelligence</h2>
+          <p class="text-xs text-slate-500">Batches projected to expire before local consumption completes</p>
+        </div>
+        <div id="expiry-container" class="p-6 space-y-3"></div>
+      </section>
+
+      <!-- Intelligent Procurement Planning -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 bg-indigo-50/50">
+          <h2 class="text-lg font-bold text-slate-900">Intelligent Procurement Recommendations</h2>
+          <p class="text-xs text-slate-500">Supplier purchase orders triggered when network transfers cannot meet lead times</p>
+        </div>
+        <div id="procurement-container" class="p-6 space-y-3"></div>
+      </section>
+
+    </div>
+
+    <!-- Approved Transfer Audit Log -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200">
+        <h2 class="text-base font-bold text-slate-900">Authorized Redistribution Audit Trail</h2>
+      </div>
+      <div id="audit-log" class="p-6 text-sm text-slate-500">
+        No transfers dispatched yet in this session. Approve an AI proposal above to execute.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let chartInstance = null;
+
+    async function loadDashboard() {
+      const res = await fetch('/api/dashboard');
+      const data = await res.json();
+      document.getElementById('last-updated').textContent = `Synced: ${data.timestamp}`;
+      renderKPIs(data.kpis);
+      renderProposals(data.redistribution_proposals);
+      renderInventory(data.inventory_matrix);
+      renderExpiryAlerts(data.expiry_alerts);
+      renderProcurement(data.procurement_plan);
+      renderAuditLog(data.approved_transfers);
+      renderChart(data.history);
+    }
+
+    function renderKPIs(kpis) {
+      const cards = [
+        { label: 'Critical Stockout Risks', value: kpis.critical_shortage_alerts, sub: 'Facilities < 10 days supply', color: 'text-rose-600' },
+        { label: 'Smart Transfer Proposals', value: kpis.active_transfer_proposals, sub: 'Ready for pharmacist sign-off', color: 'text-teal-600' },
+        { label: 'Expiry Risk Batches', value: kpis.expiry_risk_alerts, sub: `$${kpis.total_expiry_exposure_usd.toLocaleString()} inventory at risk`, color: 'text-amber-600' },
+        { label: 'Preventable Loss Saved', value: `$${kpis.preventable_waste_usd.toLocaleString()}`, sub: 'Via AI stock reallocation', color: 'text-indigo-600' }
+      ];
+      document.getElementById('kpi-grid').innerHTML = cards.map(c => `
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">${c.label}</p>
+          <p class="text-3xl font-bold mt-2 ${c.color}">${c.value}</p>
+          <p class="text-xs text-slate-400 mt-1">${c.sub}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderProposals(proposals) {
+      const container = document.getElementById('proposals-container');
+      if (!proposals.length) {
+        container.innerHTML = `<div class="p-4 rounded-lg bg-emerald-50 text-emerald-800 text-sm font-medium">All facility stock levels are balanced within safe thresholds. No immediate transfers required.</div>`;
+        return;
+      }
+      container.innerHTML = proposals.map(p => `
+        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800">Transfer ${p.recommended_qty} Units</span>
+              <span class="font-bold text-slate-900">${p.medicine_name}</span>
+              <span class="text-xs text-slate-500">• ${p.from_facility_name} ➔ ${p.to_facility_name} (${p.distance_km} km / ~${p.est_transit_mins} mins)</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed bg-white p-3 rounded-lg border border-slate-200">
+              <strong class="text-teal-700">AI Decision Reasoning:</strong> ${p.ai_decision_explanation}
+            </p>
+          </div>
+          <div class="flex-shrink-0">
+            <button onclick="approveTransfer('${p.proposal_id}', '${p.from_facility_id}', '${p.to_facility_id}', '${p.medicine_id}', ${p.recommended_qty})"
+              class="w-full lg:w-auto px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+              Approve & Dispatch Transfer
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInventory(items) {
+      const badgeMap = {
+        CRITICAL: 'bg-rose-100 text-rose-800',
+        WARNING: 'bg-amber-100 text-amber-800',
+        SURPLUS: 'bg-sky-100 text-sky-800',
+        OPTIMAL: 'bg-emerald-100 text-emerald-800'
+      };
+      document.getElementById('inventory-table-body').innerHTML = items.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-medium text-slate-900">${item.medicine_name}</td>
+          <td class="py-3 px-4 text-slate-600">${item.facility_id}</td>
+          <td class="py-3 px-4 font-semibold">${item.current_stock} u</td>
+          <td class="py-3 px-4 text-slate-600">${item.daily_consumption_avg}/day <span class="text-xs text-slate-400">(${item.consumption_trend})</span></td>
+          <td class="py-3 px-4 font-semibold ${item.days_remaining <= 5 ? 'text-rose-600' : 'text-slate-700'}">${item.days_remaining} days</td>
+          <td class="py-3 px-4 text-xs ${item.earliest_expiry_days <= 30 ? 'text-amber-600 font-bold' : 'text-slate-500'}">${item.earliest_expiry_days} days</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeMap[item.risk_level]}">${item.risk_level}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderExpiryAlerts(alerts) {
+      const el = document.getElementById('expiry-container');
+      if (!alerts.length) {
+        el.innerHTML = `<p class="text-sm text-slate-500">No near-expiry wastage risks detected.</p>`;
+        return;
+      }
+      el.innerHTML = alerts.map(a => `
+        <div class="p-4 rounded-lg border border-amber-200 bg-amber-50/40 space-y-1">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold text-sm text-slate-900">${a.medicine_name} — ${a.facility_name}</span>
+            <span class="text-xs font-bold text-amber-700">Expires in ${a.days_to_expiry}d</span>
+          </div>
+          <p class="text-xs text-slate-600">Batch <strong>${a.batch_no}</strong>: <strong>${a.at_risk_units} units</strong> ($${a.potential_loss_usd}) will expire before local consumption.</p>
+          <p class="text-xs text-teal-700 font-medium">${a.recommendation}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderProcurement(orders) {
+      const el = document.getElementById('procurement-container');
+      if (!orders.length) {
+        el.innerHTML = `<p class="text-sm text-slate-500">All facilities covered by internal stock or transfers.</p>`;
+        return;
+      }
+      el.innerHTML = orders.map(o => `
+        <div class="p-4 rounded-lg border border-indigo-200 bg-indigo-50/40 space-y-1">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold text-sm text-slate-900">${o.medicine_name} (${o.facility_id})</span>
+            <span class="px-2 py-0.5 rounded text-xs font-bold ${o.urgency === 'IMMEDIATE' ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-700'}">${o.urgency} PO: ${o.recommended_order_qty} u</span>
+          </div>
+          <p class="text-xs text-slate-600">${o.rationale}</p>
+          <p class="text-xs font-medium text-slate-500">Est. Order Value: $${o.estimated_cost_usd.toLocaleString()} • Lead Time: ${o.supplier_lead_time_days} days</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAuditLog(logs) {
+      const el = document.getElementById('audit-log');
+      if (!logs.length) return;
+      el.innerHTML = `<div class="space-y-2">` + logs.map(l => `
+        <div class="flex flex-wrap justify-between items-center p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+          <span><strong>[${l.transfer_id}]</strong> Dispatched <strong>${l.quantity} units</strong> of ${l.medicine_name} from <strong>${l.from_facility}</strong> to <strong>${l.to_facility}</strong></span>
+          <span>Authorized by ${l.authorized_by} • ${l.timestamp}</span>
+        </div>
+      `).join('') + `</div>`;
+    }
+
+    function renderChart(history) {
+      const ctx = document.getElementById('consumptionChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: history.labels,
+          datasets: [
+            { label: 'Facility A (Critical)', data: history['FAC-A_MED-X'], borderColor: '#e11d48', tension: 0.3 },
+            { label: 'Facility B (Surplus)', data: history['FAC-B_MED-X'], borderColor: '#0d9488', tension: 0.3 },
+            { label: 'Facility C (Balanced)', data: history['FAC-C_MED-X'], borderColor: '#6366f1', tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'Units / Day' } } }
+        }
+      });
+    }
+
+    async function approveTransfer(proposalId, fromId, toId, medId, qty) {
+      await fetch('/api/transfers/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          proposal_id: proposalId,
+          from_facility_id: fromId,
+          to_facility_id: toId,
+          medicine_id: medId,
+          quantity: qty
+        })
+      });
+      loadDashboard();
+    }
+
+    async function simulateSurge() {
+      await fetch('/api/simulate/spike', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ facility_id: 'FAC-C', medicine_id: 'MED-X', multiplier: 4.5 })
+      });
+      loadDashboard();
+    }
+
+    async function resetSim() {
+      await fetch('/api/simulate/reset', { method: 'POST' });
+      loadDashboard();
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>
